@@ -1,0 +1,38 @@
+.authOptions {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.button-group {
+  display: inline-block;
+  margin-right: 0.5rem;
+}
+
+.button-group button,
+.button-group a {
+  display: inline-block;
+  width: auto;
+  height: auto;
+}
+
+.vote-button,
+.vote-button button,
+.vote-button a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.5rem;
+  height: 0.5rem;
+  cursor: pointer;
+  vertical-align: middle;
+  margin-left: 0.1rem;
+}
+
+.vote-button:active {
+  background-color: darkgray;
+}
+
+.vote-button.active {
+  background-color: darkgray;
+}

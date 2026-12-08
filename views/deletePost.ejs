@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.classless.min.css"
+    />
+    <link href="/css/style.css" rel="stylesheet" />
+    <title>Delete Post</title>
+  </head>
+  <body>
+    <main>
+      <div class="authOptions">
+        <h1>Delete Post</h1>
+        <a role="button" href="/posts">Home</a>
+      </div>
+      <div>
+        <!-- Display the individual post details here, such as title, link, subgroup, description, and comments -->
+        <h2><%= post.title %></h2>
+        <p><a href="<%= post.link %>"><%= post.link %></a></p>
+        <p>Subgroup: <%= post.subgroup %></p>
+        <p><%= post.description %></p>
+        <p>Timestamp: <%= post.timestamp %></p>
+        <% const creatorId=post.creator.id; %>
+        <% const uname=users.find(u=> u.id == creatorId)?.uname ?? "Unknown"; %>
+        <p>Creator: <%= uname %></p>
+        <!-- "Confirm Delete" and "Cancel" buttons: -->
+        <!-- "Confirm Delete" must be a post request -->
+        <form action="/posts/delete/<%= post.id %>" method="POST" style="display:inline;" class="button-group">
+          <button type="submit">Confirm Delete</button>
+        </form>
+        <form action="/posts/show/<%= post.id %>" method="GET" style="display:inline;" class="button-group">
+          <button type="submit">Cancel</button>
+        </form>
+        <!-- <a role="button" href="/posts/show/<%= post.id %>" class="button-group">Cancel</a> -->
+      </div>
+    </main>
+  </body>
+</html>

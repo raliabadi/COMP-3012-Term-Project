@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.classless.min.css"
+    />
+    <link href="/css/style.css" rel="stylesheet" />
+    <title>Sub posts</title>
+  </head>
+  <body>
+    <main>
+      <div class="authOptions">
+        <h1>Sub Posts</h1>
+        <a role="button" href="/posts">Home</a>
+      </div>
+      <div class="authOptions">
+        <p>Sub: <%= sub %></p>
+      </div>
+      <div>
+        <% posts.forEach(post=> { %>
+          <% const creator=post.creator; %>
+          <% const uname=users.find(u=> u.id == creator)?.uname ?? "Unknown"; %>
+          <div class="individualPost">
+            <a style="font-weight: bold;" href="/posts/show/<%=post.id%>">
+              <%= `[${uname}]: ${post.title}` %>
+            </a>
+            <br> <!-- Go to new line -->
+            <span>Net Vote Total: <%= post.voteTotal %>   </span>
+            <form action="/posts/vote/<%= post.id %>?value=-1" method="POST" style="display:inline;" class="vote-button">
+              <button type="submit">-</button>
+            </form>
+            <form action="/posts/vote/<%= post.id %>?value=1" method="POST" style="display:inline;" class="vote-button">
+              <button type="submit">+</button>
+            </form>
+            <p>
+              <%= post.description %>
+            </p>
+          </div>
+          <% }) %>
+      </div>
+    </main>
+  </body>
+</html>
